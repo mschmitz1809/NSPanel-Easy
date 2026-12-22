@@ -147,6 +147,50 @@ macro theme_apply:
     pic_background_main=0
   }
 
+macro home_trim_units:
+  // The home page shows temperatures as "21,6°": the firmware always writes them with " °C".
+  // Writes only the texts that still have the "C", so an unchanged one is not drawn again.
+  strlen home.indr_temp.txt,sys0
+  spstr home.indr_temp.txt,home.trim_txt.txt,"°C",0
+  strlen home.trim_txt.txt,sys1
+  if(sys1<sys0)
+  {
+    spstr home.trim_txt.txt,home.trim_num.txt," ",0
+    home.indr_temp.txt=home.trim_num.txt+"°"
+  }
+  strlen home.outdoor_temp.txt,sys0
+  spstr home.outdoor_temp.txt,home.trim_txt.txt,"°C",0
+  strlen home.trim_txt.txt,sys1
+  if(sys1<sys0)
+  {
+    spstr home.trim_txt.txt,home.trim_num.txt," ",0
+    home.outdoor_temp.txt=home.trim_num.txt+"°"
+  }
+  strlen home.value01.txt,sys0
+  spstr home.value01.txt,home.trim_txt.txt,"°C",0
+  strlen home.trim_txt.txt,sys1
+  if(sys1<sys0)
+  {
+    spstr home.trim_txt.txt,home.trim_num.txt," ",0
+    home.value01.txt=home.trim_num.txt+"°"
+  }
+  strlen home.value02.txt,sys0
+  spstr home.value02.txt,home.trim_txt.txt,"°C",0
+  strlen home.trim_txt.txt,sys1
+  if(sys1<sys0)
+  {
+    spstr home.trim_txt.txt,home.trim_num.txt," ",0
+    home.value02.txt=home.trim_num.txt+"°"
+  }
+  strlen home.value03.txt,sys0
+  spstr home.value03.txt,home.trim_txt.txt,"°C",0
+  strlen home.trim_txt.txt,sys1
+  if(sys1<sys0)
+  {
+    spstr home.trim_txt.txt,home.trim_num.txt," ",0
+    home.value03.txt=home.trim_num.txt+"°"
+  }
+
 macro format_tenths:
   // Formats a value in tenths as text, with one decimal only when the step is not a whole number
   // In:      sys0 = value in tenths, sys1 = step in tenths

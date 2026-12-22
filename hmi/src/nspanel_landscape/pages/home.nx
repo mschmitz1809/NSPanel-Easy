@@ -6,6 +6,7 @@ on home.load:
   {
     weather_tile.pic=weather.pic+136
   }
+  call home_trim_units
   // restore chips
   for(sys0=11;sys0<=20;sys0++)
   {
@@ -369,3 +370,4 @@ on weather_tm.timer:
       weather_tile.pic=sys0
     }
   }
+  call home_trim_units
