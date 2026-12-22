@@ -1,5 +1,11 @@
 on home.load:
   back_page_id=home_page_id
+  // the firmware sets the picture of "weather", drawn on black: "weather_tile" shows its copy for the tile
+  vis weather,0
+  if(weather.pic>=1&&weather.pic<=15)
+  {
+    weather_tile.pic=weather.pic+136
+  }
   // restore chips
   for(sys0=11;sys0<=20;sys0++)
   {
@@ -352,4 +358,14 @@ on short_click_tm.timer:
     printh 00
     printh FF FF FF
     click_comp.txt=""
+  }
+
+on weather_tm.timer:
+  if(weather.pic>=1&&weather.pic<=15)
+  {
+    sys0=weather.pic+136
+    if(weather_tile.pic!=sys0)
+    {
+      weather_tile.pic=sys0
+    }
   }
